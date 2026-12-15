@@ -3644,3 +3644,17 @@ section[id] {
   background: #6b7280;
   color: #ffffff;
 }
+
+
+
+/* Tied match indicator */
+.result-tie {
+  background: #eab308;
+  color: #111827;
+}
+
+/* Tied match legend */
+.tie-dot {
+  background: #eab308;
+}
+
