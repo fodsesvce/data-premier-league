@@ -3,102 +3,112 @@ const teams = [
   {
     name: "Perth Pixel Scorchers",
     logo: "/team-logos/team-09-perth-pixel-scorchers.png",
-    played: 2,
-    won: 2,
+    played: 4,
+    won: 4,
     loss: 0,
-    points: 4,
-    nrr: 0.900,
-    last3: ["W", "W", "-"],
+    tied: 0,
+    points: 8,
+    nrr: 1.700,
+    last3: ["W", "W", "W"],
   },
   {
     name: "Sydney Cloud Thunder",
     logo: "/team-logos/team-04-sydney-cloud-thunder.png",
-    played: 2,
-    won: 2,
+    played: 4,
+    won: 4,
     loss: 0,
-    points: 4,
-    nrr: 0.600,
-    last3: ["W", "W", "-"],
+    tied: 0,
+    points: 8,
+    nrr: 1.400,
+    last3: ["W", "W", "W"],
   },
   {
     name: "Sydney Silicon Sixers",
     logo: "/team-logos/team-06-sydney-silicon-sixers.png",
-    played: 2,
-    won: 2,
+    played: 4,
+    won: 4,
     loss: 0,
-    points: 4,
-    nrr: 0.500,
-    last3: ["W", "W", "-"],
+    tied: 0,
+    points: 8,
+    nrr: 1.400,
+    last3: ["W", "W", "W"],
   },
   {
     name: "Melbourne Tech Stars",
     logo: "/team-logos/team-01-melbourne-tech-stars.png",
-    played: 2,
-    won: 1,
+    played: 4,
+    won: 3,
     loss: 1,
-    points: 2,
-    nrr: 0.400,
-    last3: ["L", "W", "-"],
-  },
-  {
-    name: "Newcastle Network Blazers",
-    logo: "/team-logos/team-10-newcastle-network-blazers.png",
-    played: 2,
-    won: 1,
-    loss: 1,
-    points: 2,
-    nrr: 0.000,
-    last3: ["W", "L", "-"],
-  },
-  {
-    name: "Geelong GenAI Chargers",
-    logo: "/team-logos/team-07-geelong-genai-chargers.png",
-    played: 2,
-    won: 1,
-    loss: 1,
-    points: 2,
-    nrr: -0.200,
-    last3: ["W", "L", "-"],
-  },
-  {
-    name: "Brisbane Byte Heat",
-    logo: "/team-logos/team-08-brisbane-byte-heat.png",
-    played: 2,
-    won: 1,
-    loss: 1,
-    points: 2,
-    nrr: -0.300,
-    last3: ["L", "W", "-"],
+    tied: 0,
+    points: 6,
+    nrr: 0.700,
+    last3: ["W", "W", "L"],
   },
   {
     name: "Canberra Code Comets",
     logo: "/team-logos/team-02-canberra-code-comets.png",
-    played: 2,
-    won: 0,
+    played: 4,
+    won: 1,
     loss: 2,
-    points: 0,
-    nrr: -0.400,
-    last3: ["L", "L", "-"],
+    tied: 1,
+    points: 3,
+    nrr: -0.200,
+    last3: ["T", "W", "L"],
+  },
+  {
+    name: "Newcastle Network Blazers",
+    logo: "/team-logos/team-10-newcastle-network-blazers.png",
+    played: 4,
+    won: 1,
+    loss: 3,
+    tied: 0,
+    points: 2,
+    nrr: -0.600,
+    last3: ["L", "L", "W"],
+  },
+  {
+    name: "Geelong GenAI Chargers",
+    logo: "/team-logos/team-07-geelong-genai-chargers.png",
+    played: 4,
+    won: 1,
+    loss: 3,
+    tied: 0,
+    points: 2,
+    nrr: -0.600,
+    last3: ["L", "L", "W"],
+  },
+  {
+    name: "Brisbane Byte Heat",
+    logo: "/team-logos/team-08-brisbane-byte-heat.png",
+    played: 4,
+    won: 1,
+    loss: 3,
+    tied: 0,
+    points: 2,
+    nrr: -0.900,
+    last3: ["L", "L", "W"],
   },
   {
     name: "Townsville Tech Titans",
     logo: "/team-logos/team-03-townsville-tech-titans.png",
-    played: 2,
+    played: 4,
     won: 0,
-    loss: 2,
-    points: 0,
-    nrr: -0.600,
-    last3: ["L", "L", "-"],
+    loss: 3,
+    tied: 1,
+    points: 1,
+    nrr: -0.800,
+    last3: ["T", "L", "L"],
   },
   {
     name: "Darwin Data Cyclones",
     logo: "/team-logos/team-05-darwin-data-cyclones.png",
-    played: 2,
+    played: 4,
     won: 0,
-    loss: 2,
+    loss: 4,
+    tied: 0,
     points: 0,
-    nrr: -0.900,
-    last3: ["L", "L", "-"],
+    nrr: -1.500,
+    last3: ["L", "L", "L"],
   },
 ];
 
@@ -126,6 +136,7 @@ export default function PointsTable() {
                 <th>Played</th>
                 <th>Won</th>
                 <th>Loss</th>
+                <th>Tied</th>
                 <th className="pts-column">Pts</th>
                 <th className="nrr-column">NRR</th>
                 <th>Last 3</th>
@@ -153,6 +164,7 @@ export default function PointsTable() {
                   <td>{team.played}</td>
                   <td>{team.won}</td>
                   <td>{team.loss}</td>
+                  <td>{team.tied}</td>
 
                   <td className="pts-column">
                     <strong>{team.points}</strong>
@@ -175,6 +187,8 @@ export default function PointsTable() {
                               ? "result-win"
                               : result === "L"
                               ? "result-loss"
+                              : result === "T"
+                              ? "result-tie"
                               : "result-pending"
                           }`}
                         >
@@ -193,6 +207,7 @@ export default function PointsTable() {
           <span><b>P</b> Played</span>
           <span><b>W</b> Won</span>
           <span><b>L</b> Loss</span>
+          <span><b>T</b> Tied</span>
           <span><b>Pts</b> Points</span>
           <span><b>NRR</b> Net Run Rate</span>
           <span><b>Last 3</b> Recent match results</span>
@@ -206,7 +221,7 @@ export default function PointsTable() {
             <i className="legend-dot loss-dot"></i> Lost
           </span>
           <span>
-            <i className="legend-dot pending-dot"></i> Yet to play
+            <i className="legend-dot tie-dot"></i> Tied
           </span>
         </div>
 
