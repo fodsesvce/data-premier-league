@@ -3658,3 +3658,47 @@ section[id] {
   background: #eab308;
 }
 
+
+/* Tie indicator */
+.result-tie {
+  background: #eab308;
+  color: #111827;
+}
+
+.tie-dot {
+  background: #eab308;
+}
+
+/* Points table bottom section */
+.points-qualification {
+  text-align: center;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.points-qualification > strong:first-child {
+  color: #facc15;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.points-qualification p {
+  margin: 0;
+  color: #d1d5db;
+  font-size: 14px;
+}
+
+.points-qualification .round-five-note {
+  color: #facc15;
+  font-weight: 600;
+}
+
+.points-qualification .points-hashtag {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 2px;
+}
