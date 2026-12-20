@@ -1,113 +1,113 @@
 
 const teams = [
   {
-    name: "Perth Pixel Scorchers",
-    logo: "/team-logos/team-09-perth-pixel-scorchers.png",
-    played: 4,
-    won: 4,
+    name: "Sydney Cloud Thunder",
+    logo: "/team-logos/team-04-sydney-cloud-thunder.png",
+    played: 5,
+    won: 5,
     loss: 0,
     tied: 0,
-    points: 8,
-    nrr: 1.700,
+    points: 9,
+    nrr: 1.900,
     last3: ["W", "W", "W"],
   },
   {
-    name: "Sydney Cloud Thunder",
-    logo: "/team-logos/team-04-sydney-cloud-thunder.png",
-    played: 4,
+    name: "Perth Pixel Scorchers",
+    logo: "/team-logos/team-09-perth-pixel-scorchers.png",
+    played: 5,
     won: 4,
-    loss: 0,
+    loss: 1,
     tied: 0,
     points: 8,
-    nrr: 1.400,
-    last3: ["W", "W", "W"],
+    nrr: 1.200,
+    last3: ["L", "W", "W"],
   },
   {
     name: "Sydney Silicon Sixers",
     logo: "/team-logos/team-06-sydney-silicon-sixers.png",
-    played: 4,
+    played: 5,
     won: 4,
-    loss: 0,
+    loss: 1,
     tied: 0,
     points: 8,
-    nrr: 1.400,
-    last3: ["W", "W", "W"],
+    nrr: 0.900,
+    last3: ["L", "W", "W"],
   },
   {
     name: "Melbourne Tech Stars",
     logo: "/team-logos/team-01-melbourne-tech-stars.png",
-    played: 4,
-    won: 3,
+    played: 5,
+    won: 4,
     loss: 1,
     tied: 0,
-    points: 6,
-    nrr: 0.700,
-    last3: ["W", "W", "L"],
-  },
-  {
-    name: "Canberra Code Comets",
-    logo: "/team-logos/team-02-canberra-code-comets.png",
-    played: 4,
-    won: 1,
-    loss: 2,
-    tied: 1,
-    points: 3,
-    nrr: -0.200,
-    last3: ["T", "W", "L"],
+    points: 7,
+    nrr: 1.000,
+    last3: ["W", "W", "W"],
   },
   {
     name: "Newcastle Network Blazers",
     logo: "/team-logos/team-10-newcastle-network-blazers.png",
-    played: 4,
-    won: 1,
+    played: 5,
+    won: 2,
     loss: 3,
     tied: 0,
-    points: 2,
-    nrr: -0.600,
-    last3: ["L", "L", "W"],
+    points: 3,
+    nrr: -0.200,
+    last3: ["W", "L", "L"],
+  },
+  {
+    name: "Canberra Code Comets",
+    logo: "/team-logos/team-02-canberra-code-comets.png",
+    played: 5,
+    won: 1,
+    loss: 3,
+    tied: 1,
+    points: 3,
+    nrr: -0.400,
+    last3: ["L", "T", "W"],
   },
   {
     name: "Geelong GenAI Chargers",
     logo: "/team-logos/team-07-geelong-genai-chargers.png",
-    played: 4,
-    won: 1,
+    played: 5,
+    won: 2,
     loss: 3,
     tied: 0,
-    points: 2,
-    nrr: -0.600,
-    last3: ["L", "L", "W"],
-  },
-  {
-    name: "Brisbane Byte Heat",
-    logo: "/team-logos/team-08-brisbane-byte-heat.png",
-    played: 4,
-    won: 1,
-    loss: 3,
-    tied: 0,
-    points: 2,
-    nrr: -0.900,
-    last3: ["L", "L", "W"],
+    points: 3,
+    nrr: -0.500,
+    last3: ["W", "L", "L"],
   },
   {
     name: "Townsville Tech Titans",
     logo: "/team-logos/team-03-townsville-tech-titans.png",
-    played: 4,
-    won: 0,
+    played: 5,
+    won: 1,
     loss: 3,
     tied: 1,
-    points: 1,
-    nrr: -0.800,
-    last3: ["T", "L", "L"],
+    points: 2,
+    nrr: -0.600,
+    last3: ["W", "T", "L"],
+  },
+  {
+    name: "Brisbane Byte Heat",
+    logo: "/team-logos/team-08-brisbane-byte-heat.png",
+    played: 5,
+    won: 1,
+    loss: 4,
+    tied: 0,
+    points: 2,
+    nrr: -1.000,
+    last3: ["L", "L", "L"],
   },
   {
     name: "Darwin Data Cyclones",
     logo: "/team-logos/team-05-darwin-data-cyclones.png",
-    played: 4,
+    played: 5,
     won: 0,
-    loss: 4,
+    loss: 5,
     tied: 0,
     points: 0,
-    nrr: -1.500,
+    nrr: -1.800,
     last3: ["L", "L", "L"],
   },
 ];
@@ -117,16 +117,18 @@ export default function PointsTable() {
     <main className="points-page">
       <div className="points-container">
 
+        {/* Heading */}
         <div className="points-heading">
           <div>
             <span className="points-eyebrow">DPL 2026</span>
             <h1>POINTS TABLE</h1>
-            <p>League Stage · Tournament Standings</p>
+            <p>After Round 5 | Data Premier League</p>
           </div>
 
           <div className="points-season">2026</div>
         </div>
 
+        {/* Points Table */}
         <div className="points-table-wrapper">
           <table className="points-table">
             <thead>
@@ -203,6 +205,7 @@ export default function PointsTable() {
           </table>
         </div>
 
+        {/* Points Table Legend */}
         <div className="points-legend">
           <span><b>P</b> Played</span>
           <span><b>W</b> Won</span>
@@ -213,16 +216,34 @@ export default function PointsTable() {
           <span><b>Last 3</b> Recent match results</span>
         </div>
 
+        {/* Result Legend */}
         <div className="points-result-legend">
           <span>
             <i className="legend-dot win-dot"></i> Won
           </span>
+
           <span>
             <i className="legend-dot loss-dot"></i> Lost
           </span>
+
           <span>
             <i className="legend-dot tie-dot"></i> Tied
           </span>
+        </div>
+
+        {/* Qualification and Round 5 Evaluation Note */}
+        <div className="points-qualification">
+          <strong>TOP 4 QUALIFY FOR THE SEMI-FINALS</strong>
+
+          <p>
+            WIN = 2 PTS&nbsp; | &nbsp;TIE = 1 PT&nbsp; | &nbsp;LOSS = 0 PTS
+          </p>
+
+          <p className="round-five-note">
+            Round 5: all winning teams awarded 1 point (workflow not followed)
+          </p>
+
+          <strong className="points-hashtag">#DPL2026</strong>
         </div>
 
       </div>
